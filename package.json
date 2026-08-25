@@ -1,6 +1,6 @@
 {
   "name": "@luminarylane/gmail-mcp-server",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Standalone Gmail MCP Server — draft-only tool for the Gmail API",
   "type": "module",
   "main": "dist/index.js",
