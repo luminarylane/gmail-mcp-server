@@ -38,7 +38,26 @@ function base64UrlEncode(raw: string): string {
     .replace(/=+$/, "");
 }
 
-/** Build an RFC 2822 MIME message. Omits the To header entirely when `to` is empty. */
+/**
+ * Encode a header value per RFC 2047 (UTF-8, Base64 encoded-word) when it
+ * contains any non-ASCII character. RFC 2822 headers are US-ASCII only —
+ * writing raw UTF-8 bytes (e.g. a typographic em dash, curly quotes, an
+ * accented name — all common in real outreach copy) into a header without
+ * this encoding produces exactly the classic "â€”" mojibake: the receiving
+ * client reads the raw UTF-8 bytes as Latin-1.
+ */
+function encodeMimeHeader(value: string): string {
+  // eslint-disable-next-line no-control-regex -- intentional ASCII-range check
+  if (/^[\x00-\x7F]*$/.test(value)) return value;
+  return `=?UTF-8?B?${Buffer.from(value, "utf-8").toString("base64")}?=`;
+}
+
+/**
+ * Build an RFC 2822 MIME message. Omits the To header entirely when `to` is
+ * empty. Subject is RFC 2047-encoded when non-ASCII; the body is sent as
+ * base64 with an explicit UTF-8 charset so the same class of corruption
+ * can't happen there either.
+ */
 function buildMimeMessage({
   to,
   subject,
@@ -52,9 +71,12 @@ function buildMimeMessage({
   if (to && to.trim()) {
     lines.push(`To: ${to}`);
   }
-  lines.push(`Subject: ${subject}`);
+  lines.push(`Subject: ${encodeMimeHeader(subject)}`);
+  lines.push("MIME-Version: 1.0");
+  lines.push('Content-Type: text/plain; charset="UTF-8"');
+  lines.push("Content-Transfer-Encoding: base64");
   lines.push("");
-  lines.push(body);
+  lines.push(Buffer.from(body, "utf-8").toString("base64"));
   return lines.join("\r\n");
 }
 

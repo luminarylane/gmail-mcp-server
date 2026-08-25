@@ -1,10 +1,12 @@
 {
   "name": "@luminarylane/gmail-mcp-server",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Standalone Gmail MCP Server — draft-only tool for the Gmail API",
   "type": "module",
   "main": "dist/index.js",
-  "exports": { ".": "./dist/index.js" },
+  "exports": {
+    ".": "./dist/index.js"
+  },
   "bin": {
     "luminarylane-gmail-mcp": "dist/index.js"
   },
@@ -15,13 +17,27 @@
     "test": "vitest run",
     "check": "npm test && npm run build"
   },
-  "files": ["dist", "README.md", "LICENSE", "SECURITY.md"],
-  "engines": { "node": ">=22.14.0" },
-  "repository": { "type": "git", "url": "git+https://github.com/luminarylane/gmail-mcp-server.git" },
-  "bugs": { "url": "https://github.com/luminarylane/gmail-mcp-server/issues" },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luminarylane/gmail-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/luminarylane/gmail-mcp-server/issues"
+  },
   "homepage": "https://github.com/luminarylane/gmail-mcp-server#readme",
   "license": "MIT",
-  "publishConfig": { "access": "public" },
+  "publishConfig": {
+    "access": "public"
+  },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",
     "langfuse": "^3.38.20",
